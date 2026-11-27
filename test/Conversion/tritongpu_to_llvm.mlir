@@ -2833,6 +2833,96 @@ module attributes {"ttg.target" = "cuda:80", "ttg.num-ctas" = 1 : i32, "ttg.num-
 
 // -----
 
+// warp axis bases: 2, block axis bases: 0, zero lane bases: 0 -> overflow 2: one conversion
+// CHECK-LABEL: reduce_across_warps_overflow_2
+//   CHECK-NOT:   nvvm.shfl.sync
+//       CHECK:   nvvm.barrier
+// CHECK-COUNT-4: llvm.load {{.*}} !llvm.ptr<3> -> vector<4xi32>
+//   CHECK-NOT:   nvvm.barrier
+//   CHECK-NOT:   nvvm.shfl.sync
+//       CHECK:   llvm.return
+#blocked = #ttg.blocked<{sizePerThread = [1, 4], threadsPerWarp = [1, 32], warpsPerCTA = [4, 1], order = [1, 0]}>
+module attributes {"ttg.target" = "cuda:80", "ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, "ttg.threads-per-warp" = 32 : i32} {
+  tt.func private @reduce_across_warps_overflow_2(%arg0: tensor<4x128xi32, #blocked>) -> tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> {
+    %0 = "tt.reduce"(%arg0) <{axis = 0 : i32}> ({
+    ^bb0(%a: i32, %b: i32):
+      %c = arith.addi %a, %b : i32
+      tt.reduce.return %c : i32
+    }) : (tensor<4x128xi32, #blocked>) -> tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+    tt.return %0 : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+  }
+}
+
+// -----
+
+// warp axis bases: 2, block axis bases: 0, zero lane bases: 1 -> overflow 1: one conversion
+// CHECK-LABEL: reduce_across_warps_overflow_1
+// CHECK-COUNT-4: nvvm.shfl.sync
+//       CHECK:   nvvm.barrier
+// CHECK-COUNT-2: llvm.load {{.*}} !llvm.ptr<3> -> vector<4xi32>
+//   CHECK-NOT:   nvvm.barrier
+// CHECK-COUNT-4: nvvm.shfl.sync
+//   CHECK-NOT:   nvvm.barrier
+//   CHECK-NOT:   nvvm.shfl.sync
+//       CHECK:   llvm.return
+#blocked = #ttg.blocked<{sizePerThread = [1, 4], threadsPerWarp = [2, 16], warpsPerCTA = [4, 1], order = [1, 0]}>
+module attributes {"ttg.target" = "cuda:80", "ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, "ttg.threads-per-warp" = 32 : i32} {
+  tt.func private @reduce_across_warps_overflow_1(%arg0: tensor<8x64xi32, #blocked>) -> tensor<64xi32, #ttg.slice<{dim = 0, parent = #blocked}>> {
+    %0 = "tt.reduce"(%arg0) <{axis = 0 : i32}> ({
+    ^bb0(%a: i32, %b: i32):
+      %c = arith.addi %a, %b : i32
+      tt.reduce.return %c : i32
+    }) : (tensor<8x64xi32, #blocked>) -> tensor<64xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+    tt.return %0 : tensor<64xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+  }
+}
+
+// -----
+
+// warp axis bases: 3, block axis bases: 0, zero lane bases: 0 -> overflow 3: two conversions
+// CHECK-LABEL: reduce_across_warps_overflow_3
+//       CHECK:   nvvm.barrier
+//       CHECK:   nvvm.shfl.sync
+//       CHECK:   nvvm.barrier
+//       CHECK:   nvvm.barrier
+//       CHECK:   llvm.return
+#blocked = #ttg.blocked<{sizePerThread = [1, 4], threadsPerWarp = [1, 32], warpsPerCTA = [8, 1], order = [1, 0]}>
+module attributes {"ttg.target" = "cuda:80", "ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 8 : i32, "ttg.threads-per-warp" = 32 : i32} {
+  tt.func private @reduce_across_warps_overflow_3(%arg0: tensor<8x128xi32, #blocked>) -> tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> {
+    %0 = "tt.reduce"(%arg0) <{axis = 0 : i32}> ({
+    ^bb0(%a: i32, %b: i32):
+      %c = arith.addi %a, %b : i32
+      tt.reduce.return %c : i32
+    }) : (tensor<8x128xi32, #blocked>) -> tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+    tt.return %0 : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+  }
+}
+
+// -----
+
+// warp axis bases: 1, block axis bases: 1, zero lane bases: 0 -> overflow 2: one conversion
+// CHECK-LABEL: reduce_across_ctas_overflow_2
+//   CHECK-NOT:   nvvm.shfl.sync
+//       CHECK:   nvvm.cluster.arrive
+//       CHECK:   nvvm.cluster.wait
+// CHECK-COUNT-4: llvm.load {{.*}} !llvm.ptr<7> -> vector<4xi32>
+//   CHECK-NOT:   llvm.load {{.*}} !llvm.ptr<7>
+//   CHECK-NOT:   nvvm.shfl.sync
+//       CHECK:   llvm.return
+#blocked = #ttg.blocked<{sizePerThread = [1, 4], threadsPerWarp = [1, 32], warpsPerCTA = [2, 1], order = [1, 0], CGALayout = [[1, 0]]}>
+module attributes {"ttg.target" = "cuda:90", "ttg.num-ctas" = 2 : i32, "ttg.num-warps" = 2 : i32, "ttg.threads-per-warp" = 32 : i32} {
+  tt.func private @reduce_across_ctas_overflow_2(%arg0: tensor<4x128xi32, #blocked>) -> tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> {
+    %0 = "tt.reduce"(%arg0) <{axis = 0 : i32}> ({
+    ^bb0(%a: i32, %b: i32):
+      %c = arith.addi %a, %b : i32
+      tt.reduce.return %c : i32
+    }) : (tensor<4x128xi32, #blocked>) -> tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+    tt.return %0 : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>>
+  }
+}
+
+// -----
+
 // CHECK-LABEL: sum_reduction_commuted
 //       CHECK:  %[[M:.+]] = llvm.mlir.constant(-1 : i32) : i32
 //       CHECK:   nvvm.redux.sync  add %{{.*}}, %[[M]]
