@@ -1,0 +1,31 @@
+kernel,size,input,old_us,new_us,change_pct,measured
+sglang: fused_moe_preprocess,large,"64 ids, 64 experts, 65536 identical blocks",290.12,279.76,-3.6,2026-12-08
+sglang: fused_moe_preprocess,medium,"64 ids, 64 experts, 16384 identical blocks",71.08,68.68,-3.4,2026-12-08
+sglang: gemma4_routing,large,"1048576 tokens, 64 experts, top 8",1377.62,1322.11,-4.0,2026-12-08
+sglang: gemma4_routing,medium,"131072 tokens, 64 experts, top 8",173.54,166.95,-3.8,2026-12-08
+sglang: linear_attn,large,"batch 64, heads 32, D 128",51.08,50.15,-1.8,2026-12-10
+sglang: linear_attn,medium,"batch 16, heads 16, D 128",5.77,5.56,-3.6,2026-12-10
+sglang: paged_decode_reduce,large,"acc [64, 64, 16, 512] f32",24.33,23.92,-1.7,2026-12-08
+sglang: paged_decode_reduce,medium,"acc [24, 64, 16, 512] f32",7.54,7.24,-3.9,2026-12-08
+sglang: row_logsumexp_topk,large,"x [16384, 4096] bf16, top 64",2627.98,2512.90,-4.4,2026-12-08
+sglang: row_logsumexp_topk,medium,"x [4096, 2048] bf16, top 64",387.25,368.68,-4.8,2026-12-08
+sglang: sparse_mla,large,"acc [64, 64, 16, 512] f32",22.65,22.50,-0.7,2026-12-08
+sglang: sparse_mla,medium,"acc [24, 64, 16, 512] f32",7.31,6.86,-6.2,2026-12-08
+sglang: wo_a,large,"P [8, 4194304] bf16",12.93,12.04,-6.9,2026-12-10
+sglang: wo_a,medium,"P [8, 2097152] bf16",7.24,6.86,-5.3,2026-12-10
+sglang: dflash_reduce,large,8192 rows x 64 splits x 128,30.75,29.47,-4.2,2026-12-08
+sglang: dflash_reduce,medium,2048 rows x 64 splits x 128,7.10,6.61,-6.9,2026-12-08
+sglang: reduce_norm_gate,large,"8192 rows x 64 splits x 64, 64-row tiles",1377.75,1346.16,-2.3,2026-12-08
+sglang: reduce_norm_gate,medium,"2048 rows x 64 splits x 64, 64-row tiles",808.29,781.11,-3.4,2026-12-08
+sglang: swa_verify_reduce,large,512 tokens x 16 heads x 64 splits x 64,26.74,26.21,-2.0,2026-12-08
+sglang: swa_verify_reduce,medium,128 tokens x 16 heads x 64 splits x 64,6.04,5.64,-6.5,2026-12-08
+sglang: verify_combine,large,262144 rows x 4 splits x 64,195.81,168.53,-13.9,2026-12-08
+sglang: verify_combine,medium,65536 rows x 4 splits x 64,47.30,39.51,-16.5,2026-12-08
+sglang: verify_reduce,large,512 tokens x 16 heads x 64 splits x 64,26.76,26.23,-2.0,2026-12-08
+sglang: verify_reduce,medium,128 tokens x 16 heads x 64 splits x 64,6.04,5.64,-6.5,2026-12-08
+sglang: vv2_reduce,large,512 tokens x 16 heads x 64 splits x 64,26.15,26.10,-0.2,2026-12-08
+sglang: vv2_reduce,medium,128 tokens x 16 heads x 64 splits x 64,5.42,5.65,4.3,2026-12-08
+_bitmatrix_metadata_compute_stage2 (triton_kernels),large,"131072 tokens x 64 entries, 128 columns",229.48,174.30,-24.0,2026-12-08
+_bitmatrix_metadata_compute_stage2 (triton_kernels),medium,"16384 tokens x 64 entries, 128 columns",31.35,26.09,-16.8,2026-12-08
+_sum_bitmatrix_rows (triton_kernels),large,"bitmatrix [1048576, 128] bits",66.95,66.80,-0.2,2026-12-10
+_sum_bitmatrix_rows (triton_kernels),medium,"bitmatrix [262144, 128] bits",15.28,15.12,-1.0,2026-12-10

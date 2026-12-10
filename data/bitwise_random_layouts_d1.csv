@@ -1,0 +1,289 @@
+shape,layout,kernel,identical_default,identical_with_fp_fusion
+w1z0,0,max over signed zeros,True,True
+w1z0,0,"product, then add",True,False
+w1z0,0,a - b,True,True
+w1z0,0,sum,True,True
+w1z0,1,max over signed zeros,True,True
+w1z0,1,"product, then add",True,False
+w1z0,1,a - b,True,True
+w1z0,1,sum,True,True
+w1z0,2,max over signed zeros,True,True
+w1z0,2,"product, then add",True,False
+w1z0,2,a - b,True,True
+w1z0,2,sum,True,True
+w1z0,3,max over signed zeros,True,True
+w1z0,3,"product, then add",True,False
+w1z0,3,a - b,True,True
+w1z0,3,sum,True,True
+w1z0,4,max over signed zeros,True,True
+w1z0,4,"product, then add",True,False
+w1z0,4,a - b,True,True
+w1z0,4,sum,True,True
+w1z0,5,max over signed zeros,True,True
+w1z0,5,"product, then add",True,False
+w1z0,5,a - b,True,True
+w1z0,5,sum,True,True
+w1z0,6,max over signed zeros,True,True
+w1z0,6,"product, then add",True,False
+w1z0,6,a - b,True,True
+w1z0,6,sum,True,True
+w1z0,7,max over signed zeros,True,True
+w1z0,7,"product, then add",True,False
+w1z0,7,a - b,True,True
+w1z0,7,sum,True,True
+w1z0,8,max over signed zeros,True,True
+w1z0,8,"product, then add",True,False
+w1z0,8,a - b,True,True
+w1z0,8,sum,True,True
+w1z0,9,max over signed zeros,True,True
+w1z0,9,"product, then add",True,False
+w1z0,9,a - b,True,True
+w1z0,9,sum,True,True
+w1z0,10,max over signed zeros,True,True
+w1z0,10,"product, then add",True,False
+w1z0,10,a - b,True,True
+w1z0,10,sum,True,True
+w1z0,11,max over signed zeros,True,True
+w1z0,11,"product, then add",True,False
+w1z0,11,a - b,True,True
+w1z0,11,sum,True,True
+w1z0,12,max over signed zeros,True,True
+w1z0,12,"product, then add",True,False
+w1z0,12,a - b,True,True
+w1z0,12,sum,True,True
+w1z0,13,max over signed zeros,True,True
+w1z0,13,"product, then add",True,False
+w1z0,13,a - b,True,True
+w1z0,13,sum,True,True
+w1z0,14,max over signed zeros,True,True
+w1z0,14,"product, then add",True,False
+w1z0,14,a - b,True,True
+w1z0,14,sum,True,True
+w1z0,15,max over signed zeros,True,True
+w1z0,15,"product, then add",True,False
+w1z0,15,a - b,True,True
+w1z0,15,sum,True,True
+w1z0,16,max over signed zeros,True,True
+w1z0,16,"product, then add",True,False
+w1z0,16,a - b,True,True
+w1z0,16,sum,True,True
+w1z0,17,max over signed zeros,True,True
+w1z0,17,"product, then add",True,False
+w1z0,17,a - b,True,True
+w1z0,17,sum,True,True
+w1z0,18,max over signed zeros,True,True
+w1z0,18,"product, then add",True,False
+w1z0,18,a - b,True,True
+w1z0,18,sum,True,True
+w1z0,19,max over signed zeros,True,True
+w1z0,19,"product, then add",True,False
+w1z0,19,a - b,True,True
+w1z0,19,sum,True,True
+w1z0,20,max over signed zeros,True,True
+w1z0,20,"product, then add",True,False
+w1z0,20,a - b,True,True
+w1z0,20,sum,True,True
+w1z0,21,max over signed zeros,True,True
+w1z0,21,"product, then add",True,False
+w1z0,21,a - b,True,True
+w1z0,21,sum,True,True
+w1z0,22,max over signed zeros,True,True
+w1z0,22,"product, then add",True,False
+w1z0,22,a - b,True,True
+w1z0,22,sum,True,True
+w1z0,23,max over signed zeros,True,True
+w1z0,23,"product, then add",True,False
+w1z0,23,a - b,True,True
+w1z0,23,sum,True,True
+w2z1_axis_lane,0,max over signed zeros,True,True
+w2z1_axis_lane,0,"product, then add",True,False
+w2z1_axis_lane,0,a - b,True,True
+w2z1_axis_lane,0,sum,True,True
+w2z1_axis_lane,1,max over signed zeros,True,True
+w2z1_axis_lane,1,"product, then add",True,False
+w2z1_axis_lane,1,a - b,True,True
+w2z1_axis_lane,1,sum,True,True
+w2z1_axis_lane,2,max over signed zeros,True,True
+w2z1_axis_lane,2,"product, then add",True,False
+w2z1_axis_lane,2,a - b,True,True
+w2z1_axis_lane,2,sum,True,True
+w2z1_axis_lane,3,max over signed zeros,True,True
+w2z1_axis_lane,3,"product, then add",True,False
+w2z1_axis_lane,3,a - b,True,True
+w2z1_axis_lane,3,sum,True,True
+w2z1_axis_lane,4,max over signed zeros,True,True
+w2z1_axis_lane,4,"product, then add",True,False
+w2z1_axis_lane,4,a - b,True,True
+w2z1_axis_lane,4,sum,True,True
+w2z1_axis_lane,5,max over signed zeros,True,True
+w2z1_axis_lane,5,"product, then add",True,False
+w2z1_axis_lane,5,a - b,True,True
+w2z1_axis_lane,5,sum,True,True
+w2z1_axis_lane,6,max over signed zeros,True,True
+w2z1_axis_lane,6,"product, then add",True,False
+w2z1_axis_lane,6,a - b,True,True
+w2z1_axis_lane,6,sum,True,True
+w2z1_axis_lane,7,max over signed zeros,True,True
+w2z1_axis_lane,7,"product, then add",True,False
+w2z1_axis_lane,7,a - b,True,True
+w2z1_axis_lane,7,sum,True,True
+w2z1_axis_lane,8,max over signed zeros,True,True
+w2z1_axis_lane,8,"product, then add",True,False
+w2z1_axis_lane,8,a - b,True,True
+w2z1_axis_lane,8,sum,True,True
+w2z1_axis_lane,9,max over signed zeros,True,True
+w2z1_axis_lane,9,"product, then add",True,False
+w2z1_axis_lane,9,a - b,True,True
+w2z1_axis_lane,9,sum,True,True
+w2z1_axis_lane,10,max over signed zeros,True,True
+w2z1_axis_lane,10,"product, then add",True,False
+w2z1_axis_lane,10,a - b,True,True
+w2z1_axis_lane,10,sum,True,True
+w2z1_axis_lane,11,max over signed zeros,True,True
+w2z1_axis_lane,11,"product, then add",True,False
+w2z1_axis_lane,11,a - b,True,True
+w2z1_axis_lane,11,sum,True,True
+w2z1_axis_lane,12,max over signed zeros,True,True
+w2z1_axis_lane,12,"product, then add",True,False
+w2z1_axis_lane,12,a - b,True,True
+w2z1_axis_lane,12,sum,True,True
+w2z1_axis_lane,13,max over signed zeros,True,True
+w2z1_axis_lane,13,"product, then add",True,False
+w2z1_axis_lane,13,a - b,True,True
+w2z1_axis_lane,13,sum,True,True
+w2z1_axis_lane,14,max over signed zeros,True,True
+w2z1_axis_lane,14,"product, then add",True,False
+w2z1_axis_lane,14,a - b,True,True
+w2z1_axis_lane,14,sum,True,True
+w2z1_axis_lane,15,max over signed zeros,True,True
+w2z1_axis_lane,15,"product, then add",True,False
+w2z1_axis_lane,15,a - b,True,True
+w2z1_axis_lane,15,sum,True,True
+w2z1_axis_lane,16,max over signed zeros,True,True
+w2z1_axis_lane,16,"product, then add",True,False
+w2z1_axis_lane,16,a - b,True,True
+w2z1_axis_lane,16,sum,True,True
+w2z1_axis_lane,17,max over signed zeros,True,True
+w2z1_axis_lane,17,"product, then add",True,False
+w2z1_axis_lane,17,a - b,True,True
+w2z1_axis_lane,17,sum,True,True
+w2z1_axis_lane,18,max over signed zeros,True,True
+w2z1_axis_lane,18,"product, then add",True,False
+w2z1_axis_lane,18,a - b,True,True
+w2z1_axis_lane,18,sum,True,True
+w2z1_axis_lane,19,max over signed zeros,True,True
+w2z1_axis_lane,19,"product, then add",True,False
+w2z1_axis_lane,19,a - b,True,True
+w2z1_axis_lane,19,sum,True,True
+w2z1_axis_lane,20,max over signed zeros,True,True
+w2z1_axis_lane,20,"product, then add",True,False
+w2z1_axis_lane,20,a - b,True,True
+w2z1_axis_lane,20,sum,True,True
+w2z1_axis_lane,21,max over signed zeros,True,True
+w2z1_axis_lane,21,"product, then add",True,False
+w2z1_axis_lane,21,a - b,True,True
+w2z1_axis_lane,21,sum,True,True
+w2z1_axis_lane,22,max over signed zeros,True,True
+w2z1_axis_lane,22,"product, then add",True,False
+w2z1_axis_lane,22,a - b,True,True
+w2z1_axis_lane,22,sum,True,True
+w2z1_axis_lane,23,max over signed zeros,True,True
+w2z1_axis_lane,23,"product, then add",True,False
+w2z1_axis_lane,23,a - b,True,True
+w2z1_axis_lane,23,sum,True,True
+w2z1_zero_lane,0,max over signed zeros,True,True
+w2z1_zero_lane,0,"product, then add",True,False
+w2z1_zero_lane,0,a - b,True,True
+w2z1_zero_lane,0,sum,True,True
+w2z1_zero_lane,1,max over signed zeros,True,True
+w2z1_zero_lane,1,"product, then add",True,False
+w2z1_zero_lane,1,a - b,True,True
+w2z1_zero_lane,1,sum,True,True
+w2z1_zero_lane,2,max over signed zeros,True,True
+w2z1_zero_lane,2,"product, then add",True,False
+w2z1_zero_lane,2,a - b,True,True
+w2z1_zero_lane,2,sum,True,True
+w2z1_zero_lane,3,max over signed zeros,True,True
+w2z1_zero_lane,3,"product, then add",True,False
+w2z1_zero_lane,3,a - b,True,True
+w2z1_zero_lane,3,sum,True,True
+w2z1_zero_lane,4,max over signed zeros,True,True
+w2z1_zero_lane,4,"product, then add",True,False
+w2z1_zero_lane,4,a - b,True,True
+w2z1_zero_lane,4,sum,True,True
+w2z1_zero_lane,5,max over signed zeros,True,True
+w2z1_zero_lane,5,"product, then add",True,False
+w2z1_zero_lane,5,a - b,True,True
+w2z1_zero_lane,5,sum,True,True
+w2z1_zero_lane,6,max over signed zeros,True,True
+w2z1_zero_lane,6,"product, then add",True,False
+w2z1_zero_lane,6,a - b,True,True
+w2z1_zero_lane,6,sum,True,True
+w2z1_zero_lane,7,max over signed zeros,True,True
+w2z1_zero_lane,7,"product, then add",True,False
+w2z1_zero_lane,7,a - b,True,True
+w2z1_zero_lane,7,sum,True,True
+w2z1_zero_lane,8,max over signed zeros,True,True
+w2z1_zero_lane,8,"product, then add",True,False
+w2z1_zero_lane,8,a - b,True,True
+w2z1_zero_lane,8,sum,True,True
+w2z1_zero_lane,9,max over signed zeros,True,True
+w2z1_zero_lane,9,"product, then add",True,False
+w2z1_zero_lane,9,a - b,True,True
+w2z1_zero_lane,9,sum,True,True
+w2z1_zero_lane,10,max over signed zeros,True,True
+w2z1_zero_lane,10,"product, then add",True,False
+w2z1_zero_lane,10,a - b,True,True
+w2z1_zero_lane,10,sum,True,True
+w2z1_zero_lane,11,max over signed zeros,True,True
+w2z1_zero_lane,11,"product, then add",True,False
+w2z1_zero_lane,11,a - b,True,True
+w2z1_zero_lane,11,sum,True,True
+w2z1_zero_lane,12,max over signed zeros,True,True
+w2z1_zero_lane,12,"product, then add",True,False
+w2z1_zero_lane,12,a - b,True,True
+w2z1_zero_lane,12,sum,True,True
+w2z1_zero_lane,13,max over signed zeros,True,True
+w2z1_zero_lane,13,"product, then add",True,False
+w2z1_zero_lane,13,a - b,True,True
+w2z1_zero_lane,13,sum,True,True
+w2z1_zero_lane,14,max over signed zeros,True,True
+w2z1_zero_lane,14,"product, then add",True,False
+w2z1_zero_lane,14,a - b,True,True
+w2z1_zero_lane,14,sum,True,True
+w2z1_zero_lane,15,max over signed zeros,True,True
+w2z1_zero_lane,15,"product, then add",True,False
+w2z1_zero_lane,15,a - b,True,True
+w2z1_zero_lane,15,sum,True,True
+w2z1_zero_lane,16,max over signed zeros,True,True
+w2z1_zero_lane,16,"product, then add",True,False
+w2z1_zero_lane,16,a - b,True,True
+w2z1_zero_lane,16,sum,True,True
+w2z1_zero_lane,17,max over signed zeros,True,True
+w2z1_zero_lane,17,"product, then add",True,False
+w2z1_zero_lane,17,a - b,True,True
+w2z1_zero_lane,17,sum,True,True
+w2z1_zero_lane,18,max over signed zeros,True,True
+w2z1_zero_lane,18,"product, then add",True,False
+w2z1_zero_lane,18,a - b,True,True
+w2z1_zero_lane,18,sum,True,True
+w2z1_zero_lane,19,max over signed zeros,True,True
+w2z1_zero_lane,19,"product, then add",True,False
+w2z1_zero_lane,19,a - b,True,True
+w2z1_zero_lane,19,sum,True,True
+w2z1_zero_lane,20,max over signed zeros,True,True
+w2z1_zero_lane,20,"product, then add",True,False
+w2z1_zero_lane,20,a - b,True,True
+w2z1_zero_lane,20,sum,True,True
+w2z1_zero_lane,21,max over signed zeros,True,True
+w2z1_zero_lane,21,"product, then add",True,False
+w2z1_zero_lane,21,a - b,True,True
+w2z1_zero_lane,21,sum,True,True
+w2z1_zero_lane,22,max over signed zeros,True,True
+w2z1_zero_lane,22,"product, then add",True,False
+w2z1_zero_lane,22,a - b,True,True
+w2z1_zero_lane,22,sum,True,True
+w2z1_zero_lane,23,max over signed zeros,True,True
+w2z1_zero_lane,23,"product, then add",True,False
+w2z1_zero_lane,23,a - b,True,True
+w2z1_zero_lane,23,sum,True,True
