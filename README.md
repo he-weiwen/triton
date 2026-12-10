@@ -5,11 +5,13 @@ Raw data, scripts and figures for the Triton PR "[BACKEND] Avoid the second layo
 
 All timings are from an NVIDIA B200 (sm_100). Kernels are compiled ahead of time and launched without Triton.
 
-- **old**: upstream `3c2e327b69`
-- **new**: the PR's change applied on `3c2e327b69`
+- **old**: upstream `1b4ea3ef7a`
+- **new**: the PR on top of it (`ac0e7629a3`)
 
-The PR branch has since been rebased onto a newer upstream, which includes #12941. That change alters the code of the
-two-operand (argmax) reductions on both sides, so the argmax rows here predate it.
+The first measurements were taken on an earlier base, `3c2e327b69`. Every config for which either build generates
+different PTX on the new base was measured again (772 of 1,936 rows of `grid.csv`, 27 of 375 of
+`outside_the_gate.csv`); the others compile to the same code on both bases and keep their measurement. The `upstream`
+column of each file says which is the case.
 
 ## Notation
 
@@ -49,6 +51,7 @@ times of the whole kernel with 33 and 65 iterations of the loop (the `t33_*` and
 - `combiner`: `max` on int8, int16 and float16 is the API `max`, which promotes these types to 32 bits.
   `any` and `all` are reductions of a boolean tensor (their `dtype` column says int8, the type of the loaded tensor).
 - `correct`: the result of both builds equals a PyTorch reference.
+- `upstream`: the base the row was measured on (see above).
 - `barriers_*`, `shuffles_*`: instruction counts in the PTX of the whole kernel.
 
 `outside_the_gate.csv`:
